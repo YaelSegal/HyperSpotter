@@ -1,0 +1,115 @@
+defaults:
+  - _self_ 
+  - override hydra/hydra_logging: disabled  
+  - override hydra/job_logging: disabled  
+hydra:  
+  output_subdir: null  
+  run:  
+    dir: .
+
+logging:
+  use_log: False
+  project_name: "KeywordHyper"
+  entity: "mlspeech"
+  mode: "online"
+  logger_name: "wandb"
+  wandb_id: null
+
+dataset:
+  name: "all" # libriphrase, all = voxpopuli + librspeech/ voxpopuli
+  type: "all" # all, diffspk_easyneg, diffspk_hardneg
+  train_file_path: "./data/train_voxpopuli.tsv"
+  val_file_path: "./data/val_voxpopuli.tsv"
+  test_file_path: "./data/test_voxpopuli_keywords.tsv" #
+
+optim: 
+  use_sched: False
+  sched_name: "cosine"
+  name: "adamw"
+  params:
+    lr: 0.0001
+    T_max: 100000
+    eta_min: 0
+    warmup_steps: 10000
+
+exp_name: whisper_hyper_spotter
+exp_type: whisper_hyper
+batch_size: 96
+max_epochs: 250
+
+sampler: 
+  name: "random"
+  
+loss: "bce"
+inference: False
+seed: 1245
+num_workers: 8
+debug: False
+early_stop_measure: "val/loss"
+early_stop_mode: "min"
+patience: 40
+model_save_dir: "./models_checkpoints"
+initmodel: null
+gpu: 1
+gradient_accumulation_steps: 1
+max_phrase_length: 2
+
+normalizer:
+  name: "base"
+tokenizer:
+  name: "char"
+  tokens: "./data/char_vocab.txt"
+  similar_tokens: "./data/sub_map.txt"
+
+features:
+  stft_hop_length: 0.01
+  stft_window_length: 0.025
+  num_filterbank: 80
+  sample_rate: 16000
+  n_fft: 400
+
+augmentations:
+  use_augmentations: False
+  use_freq_masking: True
+  max_freq_mask: 27
+  use_time_masking: True
+  max_time_mask: 10
+  time_mask_prob: 0.05
+
+model:
+  name: "whisper_hyper_spotter" 
+  max_context: 3000
+  audio_encoder:
+    name: "base" #tiny, base, small
+    freeze: True
+  text_encoder:
+    name:
+    embedding_size: 161
+    vocab_size: 111
+    hidden_size: 256
+    num_layers: 4
+    dropout: 0.1
+    freeze: False
+  classifier:
+    name: "atten_conv"
+    d_model: 512 # 384, 512, 80
+    nhead: 4
+    num_latents: 16
+    latent_dim: 64
+    dropout: 0.1
+    output_size: 1
+    fourier_encode_data: True
+    cross_heads: 1
+    latent_heads: 8
+    cross_dim_head: 64
+    latent_dim_head: 64
+    depth: 5
+    self_per_cross_attn: 2
+    weight_tie_layers: False
+    kernel_size: 50
+    conv_layers: 1                                                              
+    stride: 1
+    dilation: 1
+    conv_type: "both"
+    hidden_size: 512
+    freeze: False

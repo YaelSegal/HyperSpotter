@@ -1,0 +1,8 @@
+b p
+p b
+g k
+k g
+d t
+t d
+s z
+z s
