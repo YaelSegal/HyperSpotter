@@ -6,7 +6,9 @@ Joseph Keshet (jkeshet@technion.ac.il)
 
 ## Overview
 
-This repository provides a PyTorch implementation of the paper **"Keyword Spotting with Hyper-Matched Filters for Small Footprint Devices"** ([paper]([https://arxiv.org/abs/2508.04857v1](https://www.sciencedirect.com/science/article/pii/S0885230826000495))). The implementation offers efficient keyword spotting capabilities designed for resource-constrained environments.
+This repository provides a PyTorch implementation of the paper **"Keyword Spotting with Hyper-Matched Filters for Small Footprint Devices"** ([journal](https://www.sciencedirect.com/science/article/pii/S0885230826000495)). The implementation offers efficient keyword spotting capabilities designed for resource-constrained environments.
+
+
 
 ## Requirements
 
