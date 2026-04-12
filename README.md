@@ -71,10 +71,13 @@ Pre-trained model weights are available for download:
 If you use this code in your research, please cite our paper:
 
 ```bibtex
-@article{segal2025keyword,
-  title={Keyword Spotting with Hyper-Matched Filters for Small Footprint Devices},
-  author={Segal-Feldman, Yael and Bradlow, Ann R. and Goldrick, Matthew and Keshet, Joseph},
-  journal={arXiv preprint arXiv:2508.04857},
-  year={2025}
+@article{segal2026open,
+  title={Open-vocabulary keyword spotting with hyper-matched filters for small footprint devices},
+  author={Segal-Feldman, Yael and Bradlow, Ann R and Goldrick, Matthew and Keshet, Joseph},
+  journal={Computer Speech \& Language},
+  pages={101986},
+  year={2026},
+  publisher={Elsevier}
 }
+
 ```
